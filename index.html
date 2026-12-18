@@ -1,1 +1,197 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opération Abysse — Escape game Mers et océans</title>
+<style>:root{--bleu:#0f3557;--bleu2:#1f6fb2;--sable:#e07b39;--ok:#2e7d4f;--ko:#c0392b;--fond:#f4f8fc;--carte:#fff}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--fond);color:#16232e;line-height:1.55}header.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;padding:28px 20px}header.top h1{margin:0 0 6px;font-size:clamp(1.4rem,3vw,2.1rem)}header.top p{margin:2px 0;opacity:.92;font-size:.95rem}.wrap{max-width:1000px;margin:0 auto;padding:20px}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--carte);border:1px solid #d5e2ee;border-radius:12px;padding:12px 16px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,53,87,.07)}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:.78rem;padding:4px 10px;border-radius:999px;background:#e8f1f9;color:#2c5f86;border:1px solid #cfe1f0}.chip.done{background:#e3f4ea;color:var(--ok);border-color:#bfe3cd}.chip.cur{background:var(--sable);color:#fff;border-color:var(--sable)}.score{font-weight:600;color:var(--bleu)}.intro{background:var(--carte);border-left:5px solid var(--sable);border-radius:10px;padding:16px 20px;margin-bottom:18px}.room{background:var(--carte);border:1px solid #d5e2ee;border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(15,53,87,.06)}.roomhead h2{margin:6px 0 2px;font-size:1.3rem;color:var(--bleu)}.badge{display:inline-block;background:var(--bleu);color:#fff;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}.axe{margin:0;font-size:.85rem;color:#5a7286;font-style:italic}.but{background:#f7fbfe;border:1px dashed #cfe1f0;border-radius:8px;padding:10px 14px}.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}.doc{margin:0;border:1px solid #dbe7f1;border-radius:10px;padding:12px;background:#fdfeff}.doc figcaption{font-weight:600;color:var(--bleu);font-size:.92rem;margin-bottom:8px}.svgwrap svg{width:100%;height:auto;display:block;border-radius:6px}blockquote{margin:0;padding-left:12px;border-left:3px solid var(--bleu2);font-size:.92rem;color:#22384a}table{width:100%;border-collapse:collapse;font-size:.88rem}td{border:1px solid #dbe7f1;padding:6px 8px}tr:first-child td{background:#eef5fb;font-weight:600}.note{font-size:.78rem;color:#61798c;margin:8px 0 0}h3{color:var(--bleu);font-size:1.05rem;margin-top:22px}.enigmes{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}.enigma{border:1px solid #dbe7f1;border-radius:10px;padding:12px 14px;background:#fdfeff}.qnum{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:var(--bleu2);color:#fff;font-size:.8rem;font-weight:700;margin-right:8px}.qtext{font-size:.95rem}.answer{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.answer input{flex:1;min-width:170px;padding:8px 10px;border:1px solid #c6d8e6;border-radius:8px;font-size:.95rem;font-family:inherit}.answer input:focus{outline:2px solid var(--bleu2);outline-offset:1px}button{font-family:inherit;font-size:.9rem;padding:9px 16px;border-radius:8px;border:1px solid transparent;background:var(--bleu2);color:#fff;cursor:pointer}button:disabled{background:#c3d4e2;cursor:not-allowed}button.ghost{background:#eef5fb;color:var(--bleu);border-color:#cfe1f0}.feedback{font-size:.88rem;font-weight:600;align-self:center}.feedback.ok{color:var(--ok)}.feedback.ko{color:var(--ko)}.hint summary,.sol summary{cursor:pointer;font-size:.85rem;color:var(--bleu2);margin-top:8px}.sol{margin-top:18px;background:#f7fbfe;border:1px solid #dbe7f1;border-radius:10px;padding:12px 16px}.sol .cle{font-weight:700;color:var(--bleu)}.roomnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.locked{color:var(--ko);font-size:.85rem;margin-top:10px}#final{text-align:center;padding:30px;background:var(--carte);border:1px solid #d5e2ee;border-radius:14px;margin-top:18px}#final h2{color:var(--ok)}footer{text-align:center;color:#6d8497;font-size:.8rem;padding:26px 16px}@media print{.answer,.roomnav,.bar,button{display:none}.room{display:block!important}}</style>
+</head>
+<body>
+<header class="top">
+<h1>Opération Abysse</h1>
+<p>Escape game interactif — Mers et océans : au cœur de la mondialisation</p>
+<p>Terminale générale · Géographie, thème 1 · 60 minutes · groupes de 4 à 5</p>
+</header>
+<div class="wrap">
+<div class="bar"><div class="chips" id="chips"></div><div class="score" id="score">0 / 20 énigmes validées</div></div>
+<div class="intro"><p>L'expédition océanographique SIMA a perdu le contact. Son navire, l'Alizé, doit rejoindre un port avant la fermeture de la fenêtre de tir. Cinq salles, cinq verrous, vingt énigmes. Un seul moyen de les ouvrir : lire les cartes, les textes et les statistiques.</p></div>
+<section class="room" id="salle1" data-room="1" hidden>
+<header class="roomhead"><span class="badge">Salle 1</span><h2>Les routes et les nœuds de la mondialisation maritime</h2><p class="axe">Axe 1 — La mer comme vecteur de la mondialisation</p></header>
+<p class="but"><strong>Mission :</strong> Reconstituer le bulletin de navigation du capitaine pour ouvrir la passerelle.</p>
+<div class="docs">
+<figure class="doc"><figcaption>Carte 1.1 — Les passages obligés du commerce maritime mondial</figcaption><div class="svgwrap" data-carte="routes"></div></figure>
+<figure class="doc"><figcaption>Carte 1.2 — Hiérarchie des ports à conteneurs (millions d'EVP)</figcaption><div class="svgwrap" data-carte="ports"></div></figure>
+<figure class="doc"><figcaption>Tableau 1.1 — Trafic des ports à conteneurs (millions d'EVP, 2023)</figcaption><table><tr><td>Rang imprimé</td><td>Port</td><td>Trafic</td></tr><tr><td>2</td><td>Singapour</td><td>39,0</td></tr><tr><td>5</td><td>Busan</td><td>23,2</td></tr><tr><td>1</td><td>Shanghai</td><td>49,1</td></tr><tr><td>7</td><td>Qingdao</td><td>28,7</td></tr><tr><td>3</td><td>Ningbo-Zhoushan</td><td>35,3</td></tr><tr><td>6</td><td>Rotterdam</td><td>13,5</td></tr><tr><td>4</td><td>Shenzhen</td><td>29,9</td></tr><tr><td>8</td><td>Tianjin</td><td>22,2</td></tr></table><p class="note">Ordre volontairement non classé. Source : CNUCED, 2024.</p></figure>
+<figure class="doc"><figcaption>Tableau 1.2 — Tonnage des grands ports de vrac (millions de tonnes, 2023)</figcaption><table><tr><td>Port</td><td>Mt</td></tr><tr><td>Ningbo-Zhoushan</td><td>2 800</td></tr><tr><td>Shanghai</td><td>2 340</td></tr><tr><td>Singapour</td><td>1 950</td></tr><tr><td>Qingdao</td><td>1 610</td></tr></table><p class="note">Source : UNCTAD / Ports &amp; Harbors.</p></figure>
+<figure class="doc"><figcaption>Texte 1.1 — Le détroit de Malacca</figcaption><blockquote>Environ un quart du commerce maritime mondial et une part déterminante du pétrole transporté par voie de mer transitent chaque année par le détroit de Malacca. Long d'environ 800 km et large de 2,8 km à son point le plus étroit, ce passage entre océan Indien et mer de Chine méridionale concentre les risques : piraterie, congestion, surveillance navale. Plusieurs États riverains étudient des itinéraires de contournement.</blockquote></figure>
+<figure class="doc"><figcaption>Texte 1.2 — La conteneurisation et la littoralisation</figcaption><blockquote>La généralisation du conteneur standardisé à partir des années 1970 a fait du port un maillon hyperspécialisé. Les terminaux à conteneurs se sont concentrés sur quelques façades maritimes : Asie orientale, Europe du Nord, Amérique du Nord. Cette concentration a réorganisé l'économie des villes portuaires et accéléré la littoralisation des activités.</blockquote></figure>
+</div>
+<h3>Le verrou — Trois étiquettes à recomposer : un rang, un détroit, un port.</h3>
+<ul class="enigmes"><li class="enigma" data-rep="QINGDAO">
+<span class="qnum">1</span><span class="qtext">Quel port occupe le 5ᵉ rang mondial du trafic à conteneurs en 2023 ? (nom en majuscules)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 1 pour la salle 1" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Compare 35,3 (Ningbo-Zhoushan), 29,9 (Shenzhen), 28,7 (Qingdao) et 23,2 (Busan).</p></details></li><li class="enigma" data-rep="MALACCA">
+<span class="qnum">2</span><span class="qtext">Quel détroit commande l'entrée en mer de Chine méridionale depuis l'océan Indien ? (8 lettres, sans accent)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 2 pour la salle 1" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Bordé par la Malaisie, Singapour et l'Indonésie.</p></details></li><li class="enigma" data-rep="QINGDAO">
+<span class="qnum">3</span><span class="qtext">Quel port atteint 1 610 millions de tonnes dans le tableau 1.2 ? (nom en majuscules)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 3 pour la salle 1" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Regarde la colonne « Mt » du tableau 1.2.</p></details></li></ul>
+<details class="sol"><summary>Solution de la salle 1</summary><p class="cle">Clé : RANG-5 · MALACCA · QINGDAO</p><p>Tri décroissant du tableau 1.1 : Shanghai 49,1 → Singapour 39,0 → Ningbo-Zhoushan 35,3 → Shenzhen 29,9 → <b>Qingdao 28,7</b> → Busan 23,2 → Tianjin 22,2 → Rotterdam 13,5. Le rang imprimé est faux dès le 5ᵉ rang : c'est le cœur de l'exercice.</p></details>
+<nav class="roomnav"><button class="prev" type="button">◀ Salle précédente</button><button class="next" type="button" disabled>Valider la salle et continuer ▶</button></nav>
+</section>
+<section class="room" id="salle2" data-room="2" hidden>
+<header class="roomhead"><span class="badge">Salle 2</span><h2>La ruée vers les ressources</h2><p class="axe">Axe 2 — Des ressources convoitées</p></header>
+<p class="but"><strong>Mission :</strong> Réarmer la facture d'armement pour déverrouiller la soute.</p>
+<div class="docs">
+<figure class="doc"><figcaption>Carte 2.1 — ZEE et zone internationale de Clarion-Clipperton</figcaption><div class="svgwrap" data-carte="zee"></div></figure>
+<figure class="doc"><figcaption>Tableau 2.1 — Production mondiale halieutique (millions de tonnes, 2022)</figcaption><table><tr><td>Poste</td><td>Mt</td></tr><tr><td>Pêche de capture</td><td>92,6</td></tr><tr><td>Aquaculture</td><td>130,6</td></tr><tr><td>Total</td><td>223,2</td></tr></table><p class="note">Source : FAO, SOFIA 2024.</p></figure>
+<figure class="doc"><figcaption>Texte 2.1 — Une flotte de pêche très concentrée</figcaption><blockquote>La production mondiale de la pêche de capture et de l'aquaculture atteint 223,2 millions de tonnes en 2022, un record. La Chine reste de loin le premier producteur et détient la plus grande flotte de pêche industrielle du monde. Cette concentration nourrit les tensions : pêche illégale, non déclarée et non réglementée, et compétition pour les stocks transfrontaliers.</blockquote></figure>
+<figure class="doc"><figcaption>Texte 2.2 — La ZEE, norme juridique</figcaption><blockquote>La convention des Nations unies sur le droit de la mer, signée à Montego Bay en 1982, fixe à 200 milles marins la largeur maximale de la zone économique exclusive. Dans cet espace, l'État côtier dispose de droits souverains sur l'exploration et l'exploitation des ressources.</blockquote></figure>
+<figure class="doc"><figcaption>Tableau 2.2 — Ressources convoitées</figcaption><table><tr><td>Ressource</td><td>Chiffre clé</td></tr><tr><td>Nodules polymétalliques</td><td>18 États sous contrat</td></tr><tr><td>Hydrocarbures offshore</td><td>≈ 30 % de la production mondiale</td></tr><tr><td>Énergies marines</td><td>× 3 d'ici 2030</td></tr></table><p class="note">Source : IFREMER / AIFM.</p></figure>
+</div>
+<h3>Le verrou — Quatre valeurs à retrouver dans trois documents différents.</h3>
+<ul class="enigmes"><li class="enigma" data-rep="200">
+<span class="qnum">1</span><span class="qtext">Quelle est la largeur maximale de la ZEE ? (en milles marins, 3 chiffres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 1 pour la salle 2" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Article 57 de la CNUDM.</p></details></li><li class="enigma" data-rep="223">
+<span class="qnum">2</span><span class="qtext">Quelle est la production mondiale totale en 2022 ? (arrondie en millions de tonnes, 3 chiffres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 2 pour la salle 2" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>223,2 Mt : arrondis à l'unité.</p></details></li><li class="enigma" data-rep="18">
+<span class="qnum">3</span><span class="qtext">Combien d'États détiennent un contrat de prospection dans la Zone ? (2 chiffres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 3 pour la salle 2" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Vignette B de la carte 2.1 et tableau 2.2.</p></details></li><li class="enigma" data-rep="CHINE">
+<span class="qnum">4</span><span class="qtext">Quel pays détient la plus grande flotte de pêche industrielle ?</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 4 pour la salle 2" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Texte 2.1.</p></details></li></ul>
+<details class="sol"><summary>Solution de la salle 2</summary><p class="cle">Clé : 200 · 223 · 18 · CHINE</p><p>Le texte 2.2 donne la norme juridique (200 milles), le tableau 2.1 la donnée de production (223 Mt), la carte 2.1 le nombre de contractants (18), le texte 2.1 la hiérarchie des acteurs (Chine).</p></details>
+<nav class="roomnav"><button class="prev" type="button">◀ Salle précédente</button><button class="next" type="button" disabled>Valider la salle et continuer ▶</button></nav>
+</section>
+<section class="room" id="salle3" data-room="3" hidden>
+<header class="roomhead"><span class="badge">Salle 3</span><h2>Les tensions géopolitiques</h2><p class="axe">Axe 3 — Appropriation et souveraineté</p></header>
+<p class="but"><strong>Mission :</strong> Éliminer les hypothèses fausses pour libérer le sas.</p>
+<div class="docs">
+<figure class="doc"><figcaption>Carte 3.1 — Revendications en mer de Chine méridionale</figcaption><div class="svgwrap" data-carte="scs"></div></figure>
+<figure class="doc"><figcaption>Doc 3.1 — Le cadre juridique</figcaption><blockquote>La convention des Nations unies sur le droit de la mer organise les espaces maritimes : eaux intérieures, mer territoriale de 12 milles, zone économique exclusive de 200 milles, haute mer. Elle prévoit le règlement pacifique des différends, mais plusieurs États ont émis des déclarations excluant les questions de souveraineté de la compétence des tribunaux.</blockquote></figure>
+<figure class="doc"><figcaption>Doc 3.2 — Transformer un récif en poste avancé</figcaption><blockquote>À partir de 2013, des polders, des ports et des pistes d'atterrissage ont été construits sur plusieurs récifs. Ces installations transforment un rocher en poste avancé et posent la question de la définition de l'île au sens de l'article 121 de la convention.</blockquote></figure>
+<figure class="doc"><figcaption>Tableau 3.1 — Enjeux économiques de la mer de Chine méridionale</figcaption><table><tr><td>Indicateur</td><td>Valeur</td></tr><tr><td>Commerce mondial transitant (valeur)</td><td>≈ 1/3</td></tr><tr><td>Pêche en zone contestée</td><td>≈ 12 % du total mondial</td></tr><tr><td>Réserves d'hydrocarbures prouvées</td><td>≈ 11 milliards de barils</td></tr></table><p class="note">Source : estimations CSIS, 2024.</p></figure>
+<figure class="doc"><figcaption>Doc 3.3 — La sentence arbitrale de 2016</figcaption><blockquote>Le 12 juillet 2016, un tribunal arbitral constitué sous l'égide de la Cour permanente d'arbitrage de La Haye a rendu une sentence à la demande des Philippines. L'État concerné a refusé de participer à la procédure et de reconnaître la décision.</blockquote></figure>
+</div>
+<h3>Le verrou — Un code à quatre chiffres tiré d'une date juridique.</h3>
+<ul class="enigmes"><li class="enigma" data-rep="6">
+<span class="qnum">1</span><span class="qtext">Combien d'États riverains revendiquent des espaces en mer de Chine méridionale ? (1 chiffre)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 1 pour la salle 3" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Ils sont nommés sur la carte 3.1.</p></details></li><li class="enigma" data-rep="ORMUZ">
+<span class="qnum">2</span><span class="qtext">Quel détroit la carte 1.1 place-t-elle entre le golfe Persique et l'océan Indien ? (5 lettres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 2 pour la salle 3" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>À retrouver également sur la carte 1.1 de la salle 1.</p></details></li><li class="enigma" data-rep="CNUDM">
+<span class="qnum">3</span><span class="qtext">Quel est l'acronyme de la convention du droit de la mer ? (5 lettres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 3 pour la salle 3" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Doc 3.1.</p></details></li><li class="enigma" data-rep="2016">
+<span class="qnum">4</span><span class="qtext">Quelle est l'année de la sentence arbitrale de La Haye ? (4 chiffres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 4 pour la salle 3" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Doc 3.3 : 12 juillet 2016.</p></details></li><li class="enigma" data-rep="CHINE">
+<span class="qnum">5</span><span class="qtext">Quel pays a conduit les constructions sur récifs ?</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 5 pour la salle 3" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Doc 3.2 et carte 3.1.</p></details></li></ul>
+<details class="sol"><summary>Solution de la salle 3</summary><p class="cle">Clé : CODE 2016</p><p>La date de la sentence arbitrale donne le code du sas. Carte, textes et statistiques sont mobilisés ensemble.</p></details>
+<nav class="roomnav"><button class="prev" type="button">◀ Salle précédente</button><button class="next" type="button" disabled>Valider la salle et continuer ▶</button></nav>
+</section>
+<section class="room" id="salle4" data-room="4" hidden>
+<header class="roomhead"><span class="badge">Salle 4</span><h2>Protéger l'océan</h2><p class="axe">Axe 3 — Entre appropriation et protection</p></header>
+<p class="but"><strong>Mission :</strong> Remettre le protocole de dépollution en ordre pour repartir.</p>
+<div class="docs">
+<figure class="doc"><figcaption>Carte 4.1 — Aires marines protégées</figcaption><div class="svgwrap" data-carte="amp"></div></figure>
+<figure class="doc"><figcaption>Tableau 4.1 — Couverture et objectifs</figcaption><table><tr><td>Indicateur</td><td>Valeur</td></tr><tr><td>Couverture totale 2024</td><td>8,4 %</td></tr><tr><td>Objectif 2030</td><td>30 %</td></tr><tr><td>Protection forte</td><td>2,9 %</td></tr></table><p class="note">Source : Protected Planet, 2024.</p></figure>
+<figure class="doc"><figcaption>Tableau 4.2 — État écologique des océans</figcaption><table><tr><td>Indicateur</td><td>Valeur</td></tr><tr><td>Sites marins UNESCO en péril (2023)</td><td>1</td></tr><tr><td>Réchauffement depuis 1980</td><td>+0,9 °C</td></tr><tr><td>Baisse du pH par décennie</td><td>−0,02</td></tr></table><p class="note">Source : UNESCO / CNRS.</p></figure>
+<figure class="doc"><figcaption>Texte 4.1 — Un site en péril</figcaption><blockquote>La réserve naturelle de Laguna de Paloma, au Mexique, abrite des lagons côtiers et des zones humides. Elle figure depuis 2023 sur la liste du patrimoine mondial en péril de l'UNESCO, sous la pression touristique et de l'urbanisation.</blockquote></figure>
+<figure class="doc"><figcaption>Texte 4.2 — Mesurer l'acidification</figcaption><blockquote>L'acidification des océans est suivie par un réseau d'observation dédié. Elle contraint directement la capacité de calcification des coraux et des coquillages, et donc toute la chaîne trophique marine.</blockquote></figure>
+</div>
+<h3>Le verrou — Cinq chiffres issus de quatre documents.</h3>
+<ul class="enigmes"><li class="enigma" data-rep="8.4">
+<span class="qnum">1</span><span class="qtext">Quelle part des océans est couverte par des aires marines protégées en 2024 ? (chiffre à une décimale)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 1 pour la salle 4" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Tableau 4.1.</p></details></li><li class="enigma" data-rep="2.9">
+<span class="qnum">2</span><span class="qtext">Quelle part est couverte en protection forte ? (chiffre à une décimale)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 2 pour la salle 4" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Tableau 4.1, ligne « protection forte ».</p></details></li><li class="enigma" data-rep="LAGONS">
+<span class="qnum">3</span><span class="qtext">Quel mot du texte 4.1 désigne les étendues d'eau côtières du site mexicain ? (6 lettres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 3 pour la salle 4" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>« des lagons côtiers ».</p></details></li><li class="enigma" data-rep="30">
+<span class="qnum">4</span><span class="qtext">Quel est l'objectif de couverture pour 2030 ? (2 chiffres)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 4 pour la salle 4" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Tableau 4.1, accord de Kunming-Montréal.</p></details></li></ul>
+<details class="sol"><summary>Solution de la salle 4</summary><p class="cle">Clé : 8,4 · 2,9 · LAGONS · 30</p><p>L'écart entre 8,4 % de couverture et 2,9 % de protection forte révèle l'effet de façade des aires marines protégées.</p></details>
+<nav class="roomnav"><button class="prev" type="button">◀ Salle précédente</button><button class="next" type="button" disabled>Valider la salle et continuer ▶</button></nav>
+</section>
+<section class="room" id="salle5" data-room="5" hidden>
+<header class="roomhead"><span class="badge">Salle 5</span><h2>La synthèse : reconstituer le croquis</h2><p class="axe">Validation finale — compétence « spatialiser »</p></header>
+<p class="but"><strong>Mission :</strong> Placer les quatre figurés sur le planisphère et justifier le raisonnement.</p>
+<div class="docs">
+<figure class="doc"><figcaption>Carte 5.1 — Planisphère à légender</figcaption><div class="svgwrap" data-carte="croquis"></div></figure>
+<figure class="doc"><figcaption>Consigne de synthèse</figcaption><blockquote>Placez les figurés A, B, C et D sur la carte, puis rédigez en dix lignes une réponse organisée à la question : comment les mers et les océans sont-ils à la fois moteurs et enjeux de la mondialisation ?</blockquote></figure>
+<figure class="doc"><figcaption>Grille d'auto-évaluation</figcaption><table><tr><td>Compétence observée</td><td>Acquis</td></tr><tr><td>Croiser deux natures de documents</td><td>—</td></tr><tr><td>Employer au moins trois termes de vocabulaire</td><td>—</td></tr><tr><td>Situer les espaces majeurs à l'échelle mondiale</td><td>—</td></tr><tr><td>Coopérer et se répartir les rôles</td><td>—</td></tr></table></figure>
+</div>
+<h3>Le verrou — Quatre figurés à placer au bon endroit.</h3>
+<ul class="enigmes"><li class="enigma" data-rep="A">
+<span class="qnum">1</span><span class="qtext">Quel figuré représente un flux majeur ? (1 lettre)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 1 pour la salle 5" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Flèche épaisse : figuré de flux.</p></details></li><li class="enigma" data-rep="B">
+<span class="qnum">2</span><span class="qtext">Quel figuré représente une ZEE ? (1 lettre)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 2 pour la salle 5" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Aplat de couleur le long des côtes : figuré de surface.</p></details></li><li class="enigma" data-rep="C">
+<span class="qnum">3</span><span class="qtext">Quel figuré représente un point de tension ? (1 lettre)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 3 pour la salle 5" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Étoile : figuré ponctuel.</p></details></li><li class="enigma" data-rep="D">
+<span class="qnum">4</span><span class="qtext">Quel figuré représente une aire marine protégée ? (1 lettre)</span>
+<div class="answer"><input type="text" inputmode="text" autocomplete="off" aria-label="Réponse 4 pour la salle 5" placeholder="Ta réponse">
+<button class="check" type="button">Vérifier</button><span class="feedback" role="status"></span></div>
+<details class="hint"><summary>Indice</summary><p>Hachures : figuré de zone protégée.</p></details></li></ul>
+<details class="sol"><summary>Solution de la salle 5</summary><p class="cle">Clé : A · B · C · D</p><p>La dernière salle ne se résout pas en lisant : il faut produire. Les figurés placés servent de base au croquis de synthèse.</p></details>
+<nav class="roomnav"><button class="prev" type="button">◀ Salle précédente</button><button class="next" type="button" disabled>Valider la salle et continuer ▶</button></nav>
+</section>
+<section id="final" hidden>
+<h2>Fenêtre de tir ouverte — l'Alizé appareille</h2>
+<p>Les cinq verrous sont levés. Rédigez maintenant la synthèse : <em>comment les mers et les océans sont-ils à la fois moteurs et enjeux de la mondialisation ?</em></p>
+<p class="cle">Croquis attendu : flux majeurs · ZEE · points de tension · aires marines protégées.</p>
+</section>
+</div>
+<footer>Escape game pédagogique — Terminale générale, géographie, thème 1 « Mers et océans : au cœur de la mondialisation ».</footer>
+<script>
+const S={routes:{vb:"0 0 620 250",bg:["#eef4fa","#d9e8f6"],hd:"#e07b39",pts:[150,148,"Suez",205,165,"Bab-el-Mandeb",300,120,"Malacca",340,98,"Ormuz",470,160,"Panama",548,188,"Bonne-Espérance"],t:"Carte 1.1 — Les passages obligés du commerce maritime mondial",n:"Planisphère. Source : CNUCED."},ports:{vb:"0 0 620 250",bg:["#eef4fa","#d9e8f6"],hd:"#2f5d9e",pts:[480,118,30,"Shanghai",404,152,20,"Ningbo",424,182,18,"Shenzhen",386,200,16,"Qingdao",466,202,13,"Busan",360,206,12,"Tianjin"],t:"Carte 1.2 — Trafic des ports à conteneurs (millions d'EVP, 2023)",n:"Source : CNUCED / Lloyd's List, 2024."},zee:{vb:"0 0 620 220",bg:["#eef4fa"],t:"Carte 2.1 — ZEE et zone internationale de Clarion-Clipperton",n:"18 États sous contrat. Source : AIFM."},scs:{vb:"0 0 620 220",bg:["#eef4fa","#a9d6f2"],hd:"#c0392b",pts:[215,150,"Paracel",345,150,"Spratly",450,125,"Scarborough"],t:"Carte 3.1 — Revendications en mer de Chine méridionale",n:"Six États riverains. Source : CSIS AMTI."},amp:{vb:"0 0 620 220",bg:["#eef4fa","#d9e8f6"],t:"Carte 4.1 — Aires marines protégées. Couverture 2024 : 8,4 %, dont 2,9 % en protection forte.",n:"Source : UNEP-WCMC / Protected Planet, 2024."},croquis:{vb:"0 0 620 260",bg:["#f6fafd","#d9e8f6"],t:"Carte 5.1 — Planisphère à légender",n:"A flux majeurs · B ZEE · C tensions · D aires protégées."}};
+function draw(id){var c=S[id];if(!c)return"";var H=+c.vb.split(" ")[3];var s='<svg viewBox="'+c.vb+'">';s+='<rect width="620" height="'+H+'" fill="'+c.bg[0]+'"/>';if(c.bg[1])s+='<rect y="'+(H===250?70:60)+'" width="620" height="'+(H===260?100:120)+'" fill="'+c.bg[1]+'"/>';s+='<text x="14" y="24" font-size="13" font-weight="bold" fill="#12263f">'+c.t+'</text>';s+='<text x="14" y="'+(H-12)+'" font-size="10" fill="#445">'+c.n+'</text>';if(c.pts){s+='<g fill="'+c.hd+'">';for(var i=0;i<c.pts.length;i+=3)s+='<circle cx="'+c.pts[i]+'" cy="'+c.pts[i+1]+'" r="6"/>';s+='</g><g font-size="10" text-anchor="middle" fill="#223">';for(var j=0;j<c.pts.length;j+=3)s+='<text x="'+c.pts[j]+'" y="'+(c.pts[j+1]-10)+'">'+c.pts[j+2]+'</text>';s+='</g>';}if(id==="zee")s+='<rect x="20" y="50" width="200" height="120" fill="#a9d6f2" stroke="#223"/><text x="120" y="40" font-size="12" text-anchor="middle" fill="#12263f">A — Côtes ouvertes : ZEE = 200 milles</text><rect x="280" y="50" width="200" height="120" fill="#a9d6f2" stroke="#223"/><text x="380" y="40" font-size="12" text-anchor="middle" fill="#12263f">B — Haute mer / la Zone : 18 États sous contrat</text>';if(id==="amp")s+='<g stroke="#2f5d9e" stroke-width="1.6" fill="#2f5d9e" fill-opacity=".22"><path d="M60 100h75v55H60z"/><path d="M185 88h55v42h-55z"/><path d="M270 110h85v62h-85z"/><path d="M395 95h48v48h-48z"/><path d="M470 122h95v42h-95z"/></g>';if(id==="croquis")s+='<path d="M40 130h180" stroke="#2f5d9e" stroke-width="4"/><rect x="470" y="150" width="90" height="20" fill="#2f5d9e" fill-opacity=".25"/>';return s+"</svg>";}
+document.querySelectorAll("[data-carte]").forEach(function(e){e.innerHTML=draw(e.dataset.carte);});
+const TOTAL=20;const ROOMS=5;let current=1;const solved=new Set();
+function norm(s){return s.toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").replace(/[.,;:!?'"()]/g,"");}
+const ALT={"8.4":["8.4","84","8 4"],"2.9":["2.9","29"]};
+function accept(input,rep){var a=norm(input),b=norm(rep);if(!a)return false;if(a===b)return true;var alts=ALT[rep]||ALT[b]||[];if(alts.some(function(x){return norm(x)===a;}))return true;if(b.length>3&&(a.indexOf(b)>-1||b.indexOf(a)>-1))return true;return false;}
+function updateChips(){var chips=document.getElementById("chips");chips.innerHTML="";for(var i=1;i<=ROOMS;i++){var el=document.createElement("span");el.className="chip"+(i===current?" cur":"")+(i<current?" done":"");el.textContent="Salle "+i+(i<current?" ✓":"");chips.appendChild(el);}document.getElementById("score").textContent=solved.size+" / "+TOTAL+" énigmes validées";}
+function showRoom(n){document.querySelectorAll(".room").forEach(function(r){r.hidden=true;});document.getElementById("final").hidden=true;if(n>ROOMS){document.getElementById("final").hidden=false;}else{document.getElementById("salle"+n).hidden=false;}current=n;updateChips();window.scrollTo({top:0,behavior:"smooth"});}
+function roomReady(roomEl){return Array.prototype.every.call(roomEl.querySelectorAll(".enigma"),function(e){return e.dataset.ok==="1";});}
+function refreshNav(){document.querySelectorAll(".room").forEach(function(roomEl){var next=roomEl.querySelector(".next");if(next)next.disabled=!roomReady(roomEl);});}
+document.addEventListener("click",function(ev){var t=ev.target;if(t.classList.contains("check")){var li=t.closest(".enigma");var input=li.querySelector("input");var fb=li.querySelector(".feedback");var ok=accept(input.value,li.dataset.rep);fb.textContent=ok?"✔ Exact":"✘ Essaie encore";fb.className="feedback "+(ok?"ok":"ko");if(ok){li.dataset.ok="1";input.disabled=true;t.disabled=true;solved.add(li.dataset.uid);updateChips();}refreshNav();}if(t.classList.contains("next")){var roomEl=t.closest(".room");if(roomReady(roomEl))showRoom(Number(roomEl.dataset.room)+1);}if(t.classList.contains("prev")){var r2=t.closest(".room");showRoom(Math.max(1,Number(r2.dataset.room)-1));}});
+document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ev.target.tagName==="INPUT"){var btn=ev.target.closest(".enigma").querySelector(".check");if(!btn.disabled)btn.click();}});
+document.querySelectorAll(".enigma").forEach(function(e,i){e.dataset.uid=i;});
+showRoom(1);
+</script>
+</body>
+</html>
